@@ -151,6 +151,19 @@ export const contrastPairs: ContrastPair[] = [
     use: "text",
     where: "SIMULATED badge",
   },
+  { foreground: "brand-navy", background: "surface", use: "text", where: "Price on a food card" },
+  {
+    foreground: "white",
+    background: "success",
+    use: "large-text-or-ui",
+    where: "Timeline: done step",
+  },
+  {
+    foreground: "white",
+    background: "warning",
+    use: "large-text-or-ui",
+    where: "Timeline: attention step",
+  },
   {
     foreground: "edge-strong",
     background: "surface",

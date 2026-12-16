@@ -1,12 +1,30 @@
+import { MotionConfig } from "motion/react";
+import { ToastProvider } from "./design-system/components/Toast";
 import DesignGallery from "./features/designGallery/DesignGallery";
 
 /**
- * Temporary app shell for Phase 2, Step 3.
+ * App-wide providers:
+ * - MotionConfig reducedMotion="user": when the device asks for reduced motion,
+ *   Motion skips movement and scaling and keeps only gentle fades.
+ * - ToastProvider: lets any screen show a notification with useToast().
+ */
+export default function App() {
+  return (
+    <MotionConfig reducedMotion="user">
+      <ToastProvider>
+        <Page />
+      </ToastProvider>
+    </MotionConfig>
+  );
+}
+
+/**
+ * Temporary page switch for Phase 2.
  * Real routing (React Router, the four portals) arrives in Step 6;
  * until then /design shows the design-system gallery and every other
  * address shows a short placeholder.
  */
-export default function App() {
+function Page() {
   if (window.location.pathname.startsWith("/design")) {
     return <DesignGallery />;
   }

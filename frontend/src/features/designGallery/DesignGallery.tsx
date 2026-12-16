@@ -8,12 +8,14 @@ import {
 } from "../../design-system/tokenCatalog";
 import { formatPaise } from "../../lib/money";
 import ComponentsGallery from "./ComponentsGallery";
+import CompositesGallery from "./CompositesGallery";
 import { GallerySection } from "./GallerySection";
 
 /**
  * /design — the SreyasEats design-system gallery.
  * Step 3: every token with its real CSS value, and live colour-contrast checks.
- * Step 4: the core components (see ComponentsGallery). More arrive in Step 5.
+ * Step 4: the core components (see ComponentsGallery).
+ * Step 5: food cards, timeline, dialogs, toasts and more (see CompositesGallery).
  */
 
 function Swatch({ token, value }: { token: ColourToken; value: string }) {
@@ -119,8 +121,8 @@ export default function DesignGallery() {
         <div className="pt-10">
           <h1 className="text-3xl font-bold text-brand-navy">Tap. Order. Eat.</h1>
           <p className="mt-2 max-w-2xl text-ink-muted">
-            Every colour, size, effect and core component SreyasEats uses. Token values are read
-            live from tokens.css. More components arrive in Step 5.
+            Every colour, size, effect and component SreyasEats uses. Token values are read live
+            from tokens.css.
           </p>
         </div>
 
@@ -371,6 +373,8 @@ export default function DesignGallery() {
         </GallerySection>
 
         <ComponentsGallery />
+
+        <CompositesGallery />
       </main>
     </div>
   );

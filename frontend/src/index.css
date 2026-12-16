@@ -46,6 +46,11 @@
   }
 }
 
+/* While a Modal or BottomSheet is open, the page behind it must not scroll. */
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+
 /* Respect the device's "reduce motion" setting: animations become instant. */
 @media (prefers-reduced-motion: reduce) {
   *,

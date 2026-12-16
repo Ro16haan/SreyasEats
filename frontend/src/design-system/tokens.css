@@ -86,6 +86,39 @@
 
   /* Motion */
   --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+
+  /* Animations (classes: animate-sheet-up, animate-dialog-in, ...) */
+  --animate-sheet-up: sheet-up var(--duration-slow) var(--ease-standard) both;
+  --animate-dialog-in: dialog-in var(--duration-base) var(--ease-standard) both;
+  --animate-backdrop-in: backdrop-in var(--duration-base) ease-out both;
+  --animate-pulse-ring: pulse-ring 1.8s var(--ease-standard) infinite;
+
+  @keyframes sheet-up {
+    from {
+      translate: 0 100%;
+    }
+  }
+  @keyframes dialog-in {
+    from {
+      opacity: 0;
+      scale: 0.96;
+    }
+  }
+  @keyframes backdrop-in {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes pulse-ring {
+    from {
+      opacity: 0.5;
+      scale: 1;
+    }
+    to {
+      opacity: 0;
+      scale: 2.2;
+    }
+  }
 }
 
 /* Tokens that are not Tailwind classes, used directly by components with var(...). */

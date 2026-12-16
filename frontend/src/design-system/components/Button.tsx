@@ -1,5 +1,5 @@
 import { LoaderCircle, type LucideIcon } from "lucide-react";
-import type { ButtonHTMLAttributes, ReactNode } from "react";
+import type { ButtonHTMLAttributes, ReactNode, Ref } from "react";
 import { cx } from "../../lib/cx";
 
 export type ButtonVariant = "primary" | "secondary" | "ghost" | "danger";
@@ -14,6 +14,8 @@ type ButtonProps = Omit<ButtonHTMLAttributes<HTMLButtonElement>, "children"> & {
   loading?: boolean;
   icon?: LucideIcon;
   fullWidth?: boolean;
+  /** Lets a parent move keyboard focus to this button. */
+  ref?: Ref<HTMLButtonElement>;
 };
 
 const variantClasses: Record<ButtonVariant, string> = {
