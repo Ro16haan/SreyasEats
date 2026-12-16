@@ -54,11 +54,13 @@
   --color-warning-soft: #fef3c7;
   --color-danger: #991b1b;
   --color-danger-soft: #fee2e2;
+  --color-danger-strong: #7f1d1d; /* danger button hover */
   --color-info: #1850b0;
   --color-info-soft: #dbeafe;
 
   /* Labels required by Phase 0 */
   --color-demo: #ffe08a; /* DEMO badge background (amber, striped in components) */
+  --color-demo-stripe: #ffd25e; /* second stripe of the DEMO badge */
   --color-demo-ink: #5c3d00;
   --color-simulated: #6d28d9; /* SIMULATED banner (violet) */
   --color-simulated-soft: #ede9fe;

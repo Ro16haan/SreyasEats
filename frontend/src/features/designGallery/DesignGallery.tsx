@@ -1,4 +1,4 @@
-import { useState, useSyncExternalStore, type ReactNode } from "react";
+import { useState, useSyncExternalStore } from "react";
 import { AA_THRESHOLD, contrastRatio, passesAA } from "../../design-system/contrast";
 import {
   colourGroups,
@@ -7,34 +7,14 @@ import {
   type ColourToken,
 } from "../../design-system/tokenCatalog";
 import { formatPaise } from "../../lib/money";
+import ComponentsGallery from "./ComponentsGallery";
+import { GallerySection } from "./GallerySection";
 
 /**
- * /design — the SreyasEats design-system gallery (Phase 2, Step 3).
- * Shows every token with its real CSS value and checks colour contrast live.
- * Components (buttons, cards, badges) are added in Step 4 and 5.
+ * /design — the SreyasEats design-system gallery.
+ * Step 3: every token with its real CSS value, and live colour-contrast checks.
+ * Step 4: the core components (see ComponentsGallery). More arrive in Step 5.
  */
-
-function Section({
-  id,
-  title,
-  intro,
-  children,
-}: {
-  id: string;
-  title: string;
-  intro: string;
-  children: ReactNode;
-}) {
-  return (
-    <section aria-labelledby={id} className="py-10 border-t border-edge first:border-t-0">
-      <h2 id={id} className="text-2xl font-bold text-brand-navy">
-        {title}
-      </h2>
-      <p className="mt-1 max-w-2xl text-ink-muted">{intro}</p>
-      <div className="mt-6">{children}</div>
-    </section>
-  );
-}
 
 function Swatch({ token, value }: { token: ColourToken; value: string }) {
   return (
@@ -139,12 +119,12 @@ export default function DesignGallery() {
         <div className="pt-10">
           <h1 className="text-3xl font-bold text-brand-navy">Tap. Order. Eat.</h1>
           <p className="mt-2 max-w-2xl text-ink-muted">
-            Every colour, size and effect SreyasEats uses, read live from tokens.css. Components are
-            added in Steps 4 and 5.
+            Every colour, size, effect and core component SreyasEats uses. Token values are read
+            live from tokens.css. More components arrive in Step 5.
           </p>
         </div>
 
-        <Section
+        <GallerySection
           id="colours"
           title="Colours"
           intro="Values are read from the CSS at runtime, so this page always matches tokens.css."
@@ -159,9 +139,9 @@ export default function DesignGallery() {
               </ul>
             </div>
           ))}
-        </Section>
+        </GallerySection>
 
-        <Section
+        <GallerySection
           id="contrast"
           title="Contrast checks (WCAG AA)"
           intro={`Text needs at least ${AA_THRESHOLD.text}:1; large text, input borders and focus rings need ${AA_THRESHOLD["large-text-or-ui"]}:1.`}
@@ -238,9 +218,9 @@ export default function DesignGallery() {
               </tbody>
             </table>
           </div>
-        </Section>
+        </GallerySection>
 
-        <Section
+        <GallerySection
           id="type"
           title="Typography"
           intro="DM Sans everywhere, self-hosted. Prices and times use tabular numbers so digits line up."
@@ -285,9 +265,9 @@ export default function DesignGallery() {
               ))}
             </ul>
           </div>
-        </Section>
+        </GallerySection>
 
-        <Section
+        <GallerySection
           id="spacing"
           title="Spacing"
           intro="A 4 px scale. Tailwind classes such as p-4 and gap-6 use these steps."
@@ -305,9 +285,9 @@ export default function DesignGallery() {
               </li>
             ))}
           </ul>
-        </Section>
+        </GallerySection>
 
-        <Section
+        <GallerySection
           id="shape"
           title="Radius, depth and glass"
           intro="Soft-depth shadows on cards; frosted glass only where content scrolls underneath."
@@ -361,9 +341,9 @@ export default function DesignGallery() {
               DEMO glass bar preview
             </span>
           </div>
-        </Section>
+        </GallerySection>
 
-        <Section
+        <GallerySection
           id="motion"
           title="Motion"
           intro="Short, subtle transitions with one easing curve. Hover or focus the card to see a lift."
@@ -388,7 +368,9 @@ export default function DesignGallery() {
               </button>
             ))}
           </div>
-        </Section>
+        </GallerySection>
+
+        <ComponentsGallery />
       </main>
     </div>
   );
