@@ -1,0 +1,24 @@
+# Secrets: never commit real environment files
+.env
+.env.*
+!.env.example
+
+# Dependencies and build output
+node_modules/
+dist/
+dist-ssr/
+coverage/
+*.local
+
+# Python backend (Phase 7)
+.venv/
+__pycache__/
+*.pyc
+
+# Logs and operating-system clutter
+*.log
+Thumbs.db
+.DS_Store
+
+# Editor folders (VS Code settings are shared on purpose, so .vscode/ is NOT ignored)
+.idea/

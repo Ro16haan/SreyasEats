@@ -1,0 +1,12 @@
+# Keep LF line endings in the repository and in this working folder,
+# matching Prettier ("endOfLine": "lf") and VS Code ("files.eol": "\n").
+* text=auto eol=lf
+
+# Binary files: never touch their bytes
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.ico binary
+*.woff binary
+*.woff2 binary
