@@ -13,3 +13,5 @@ These files are Markdown exports of the project's working documents, taken on 23
 | `05-project-freeze-handover-PROPOSAL.md` | Project freeze and handover | PROPOSAL, not approved |
 
 Read the approved Phase 0 and Phase 1 documents as the baseline, and the faculty-first proposal as the latest unapproved thinking. The handover explains the current state and how to restart.
+
+Screenshots of the design system (committed) and the unfinished Step 6 draft screens are in [`screenshots/`](screenshots/README.md).
